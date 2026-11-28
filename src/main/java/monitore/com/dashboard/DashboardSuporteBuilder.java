@@ -23,6 +23,8 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public class DashboardSuporteBuilder {
+    private static final long LIMITE_SLA_PROXIMAS_24_HORAS_SEGUNDOS = 24L * 60 * 60;
+
     private List<Chamado> chamados;
 
     public DashboardSuporteBuilder(List<Chamado> chamados) {
@@ -68,7 +70,7 @@ public class DashboardSuporteBuilder {
         int criticosSemResponsavel = 0;
         int criticosVencidos = 0;
         int slaEmRisco = 0;
-        int slaVencemProximaHora = 0;
+        int slaVencemProxima24horas = 0;
         int slaVencido = 0;
         int chamadosParadosSeteDias = 0;
         long maiorAtrasoSegundos = 0;
@@ -122,8 +124,8 @@ public class DashboardSuporteBuilder {
                     slaEmRisco++;
                 }
 
-                if (prazoSlaEm <= 60L * 60) {
-                    slaVencemProximaHora++;
+                if (prazoSlaEm <= LIMITE_SLA_PROXIMAS_24_HORAS_SEGUNDOS) {
+                    slaVencemProxima24horas++;
                 }
             }
 
@@ -139,7 +141,7 @@ public class DashboardSuporteBuilder {
         indicadores.setChamadosCriticosSemResponsavel(criticosSemResponsavel);
         indicadores.setChamadosCriticosVencidos(criticosVencidos);
         indicadores.setSlaEmRisco(slaEmRisco);
-        indicadores.setSlaVencemProximaHora(slaVencemProximaHora);
+        indicadores.setSlaVencemProxima24horas(slaVencemProxima24horas);
         indicadores.setSlaVencido(slaVencido);
         indicadores.setSlaVencidoMaisAntigoHoras(maiorAtrasoSegundos / 3600);
         indicadores.setChamadosParadosSeteDias(chamadosParadosSeteDias);

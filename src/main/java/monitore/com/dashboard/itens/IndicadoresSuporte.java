@@ -8,7 +8,7 @@ public class IndicadoresSuporte {
     private int chamadosCriticosSemResponsavel;
     private int chamadosCriticosVencidos;
     private int slaEmRisco;
-    private int slaVencemProximaHora;
+    private int slaVencemProxima24horas;
     private int slaVencido;
     private long slaVencidoMaisAntigoHoras;
     private CumprimentoSla cumprimentoSla;
@@ -20,7 +20,6 @@ public class IndicadoresSuporte {
     public void setChamadosAbertos(int chamadosAbertos) {
         this.chamadosAbertos = chamadosAbertos;
     }
-
     public int getVariacaoChamadosAbertos() {
         return variacaoChamadosAbertos;
     }
@@ -69,12 +68,12 @@ public class IndicadoresSuporte {
         this.slaEmRisco = slaEmRisco;
     }
 
-    public int getSlaVencemProximaHora() {
-        return slaVencemProximaHora;
+    public int getSlaVencemProxima24horas() {
+        return slaVencemProxima24horas;
     }
 
-    public void setSlaVencemProximaHora(int slaVencemProximaHora) {
-        this.slaVencemProximaHora = slaVencemProximaHora;
+    public void setSlaVencemProxima24horas(int slaVencemProxima24horas) {
+        this.slaVencemProxima24horas = slaVencemProxima24horas;
     }
 
     public int getSlaVencido() {
