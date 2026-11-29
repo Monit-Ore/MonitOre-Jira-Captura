@@ -58,7 +58,7 @@ public class DashboardS3Uploader implements AutoCloseable {
 
     private String limparPrefixo(String valor) {
         if (valor == null || valor.isBlank()) {
-            return "dashboard-suporte";
+            return "ouro/dashboard_suporte";
         }
         return valor.replaceAll("^/+|/+$", "");
     }
