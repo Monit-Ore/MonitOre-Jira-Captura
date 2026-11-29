@@ -70,7 +70,6 @@ public class DashboardSuporteBuilder {
         int criticosSemResponsavel = 0;
         int criticosVencidos = 0;
         int slaEmRisco = 0;
-        int slaVencemProxima24horas = 0;
         int slaVencido = 0;
         int chamadosParadosSeteDias = 0;
         long maiorAtrasoSegundos = 0;
@@ -119,14 +118,9 @@ public class DashboardSuporteBuilder {
                     long atrasoSegundos = Math.max(0L, -prazoSlaEm);
                     maiorAtrasoSegundos = Math.max(maiorAtrasoSegundos, atrasoSegundos);
                 }
-            } else if (prazoSlaEm != null && prazoSlaEm > 0) {
-                if (prazoSlaEm <= 4L * 60 * 60) {
-                    slaEmRisco++;
-                }
-
-                if (prazoSlaEm <= LIMITE_SLA_PROXIMAS_24_HORAS_SEGUNDOS) {
-                    slaVencemProxima24horas++;
-                }
+            } else if (prazoSlaEm != null && prazoSlaEm > 0
+                    && prazoSlaEm <= LIMITE_SLA_PROXIMAS_24_HORAS_SEGUNDOS) {
+                slaEmRisco++;
             }
 
             Instant atualizadoEm = chamado.getAtualizadoEm();
@@ -141,7 +135,7 @@ public class DashboardSuporteBuilder {
         indicadores.setChamadosCriticosSemResponsavel(criticosSemResponsavel);
         indicadores.setChamadosCriticosVencidos(criticosVencidos);
         indicadores.setSlaEmRisco(slaEmRisco);
-        indicadores.setSlaVencemProxima24horas(slaVencemProxima24horas);
+        indicadores.setSlaVencemProxima24horas(slaEmRisco);
         indicadores.setSlaVencido(slaVencido);
         indicadores.setSlaVencidoMaisAntigoHoras(maiorAtrasoSegundos / 3600);
         indicadores.setChamadosParadosSeteDias(chamadosParadosSeteDias);
@@ -374,7 +368,7 @@ public class DashboardSuporteBuilder {
             boolean vencido = Boolean.TRUE.equals(chamado.getSlaVencido());
             boolean emRisco = !vencido
                     && chamado.getPrazoSlaEm() > 0
-                    && chamado.getPrazoSlaEm() <= 4L * 60 * 60;
+                    && chamado.getPrazoSlaEm() <= LIMITE_SLA_PROXIMAS_24_HORAS_SEGUNDOS;
             boolean critico = "Crítica".equalsIgnoreCase(chamado.getPrioridade());
 
             if (!vencido && !emRisco && !critico) {
